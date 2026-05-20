@@ -2,9 +2,7 @@ import React, { useState, useEffect, createContext, useContext } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, NavLink } from 'react-router-dom';
 import { Menu, X, Code, Plus, Trash2, Edit3, Briefcase, Users, Mail, Layers } from 'lucide-react';
 
-// ==========================================
 // 1. GLOBAL STATE MANAGEMENT (CONTEXT)
-// ==========================================
 const ProjectContext = createContext();
 
 const ProjectProvider = ({ children }) => {
@@ -32,9 +30,8 @@ const ProjectProvider = ({ children }) => {
   );
 };
 
-// ==========================================
+
 // 2. LAYOUT COMPONENTS (NAVBAR & FOOTER)
-// ==========================================
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const links = [
@@ -82,11 +79,8 @@ const Footer = () => (
   </footer>
 );
 
-// ==========================================
-// 3. PAGE COMPONENTS (5 MANDATORY MENUS)
-// ==========================================
 
-// --- PAGE 1: HOME ---
+// 3. PAGE COMPONENTS (5 MANDATORY MENUS)
 const Home = () => (
   <div className="text-center py-16 max-w-3xl mx-auto space-y-6">
     <h1 className="text-5xl font-extrabold text-gray-900 tracking-tight">
@@ -105,8 +99,6 @@ const Home = () => (
     </div>
   </div>
 );
-
-// --- PAGE 2: ABOUT ---
 const About = () => (
   <div className="max-w-4xl mx-auto py-10 space-y-8">
     <div className="text-center">
@@ -132,8 +124,6 @@ const About = () => (
     </div>
   </div>
 );
-
-// --- PAGE 3: SERVICES (API INTEGRATION) ---
 const Services = () => {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -177,7 +167,6 @@ const Services = () => {
   );
 };
 
-// --- PAGE 4: PROJECTS (CRUD OPERATIONS) ---
 const Projects = () => {
   const { projects, addProject, updateProject, deleteProject } = useContext(ProjectContext);
   const [form, setForm] = useState({ title: '', tech: '', desc: '' });
